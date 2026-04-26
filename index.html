@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Needle & Night - Sonic Sanctuary by Appointment</title>
+  <meta name="description" content="Needle & Night is a high-margin, appointment-only listening bar curating a different vintage vinyl album each night. Reserve your seat for an exclusive sonic sanctuary experience." />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Plus+Jakarta+Sans&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-white: #ffffff;
+      --color-dark-slate: #0F172A;
+      --color-gradient-start: #7C3AED;
+      --color-gradient-mid: #EC4899;
+      --color-gradient-end: #F97316;
+      --color-gray-light: #F8FAFC;
+      --border-radius: 12px;
+      --shadow-soft: 0 4px 16px rgba(0,0,0,0.06);
+
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --space-base: 20px;
+      --space-md: 32px;
+      --space-lg: 56px;
+    }
+
+    /* Reset and base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--color-dark-slate);
+      background: var(--color-white);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-base) var(--space-lg);
+    }
+
+    header {
+      padding: var(--space-lg) 0 var(--space-md);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-mid), var(--color-gradient-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--color-dark-slate);
+    }
+
+    p.lead {
+      font-size: 1.125rem;
+      color: #475569;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    section {
+      margin-bottom: var(--space-lg);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-mid), var(--color-gradient-end));
+      color: var(--color-white);
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.6), 0 6px 24px rgba(236, 72, 153, 0.5), 0 6px 24px rgba(249, 115, 22, 0.5);
+      transform: translateY(-4px);
+      outline: none;
+    }
+
+    .grid-calendar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--color-gray-light);
+      backdrop-filter: blur(10px);
+      border-radius: var(--border-radius);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35), 0 8px 28px rgba(236, 72, 153, 0.35), 0 8px 28px rgba(249, 115, 22, 0.35);
+    }
+
+    .album-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--color-dark-slate);
+    }
+
+    .artist-name {
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .pressing-info,
+    .genre {
+      font-size: 0.875rem;
+      color: #64748b;
+      line-height: 1.3;
+    }
+
+    .booking-link {
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--color-gradient-start);
+      align-self: flex-start;
+      transition: color 0.3s ease;
+    }
+
+    .booking-link:hover,
+    .booking-link:focus {
+      color: var(--color-gradient-end);
+      outline: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.875rem;
+      color: #94a3b8;
+      margin-top: var(--space-lg);
+      padding-bottom: var(--space-base);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .grid-calendar {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+      main {
+        padding: var(--space-md) 12px var(--space-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Needle & Night</h1>
+    <p class="lead">An exclusive, appointment-only sonic sanctuary curating a different vintage vinyl album each night.</p>
+    <a href="#calendar" class="btn-primary">See Upcoming Sessions</a>
+  </header>
+  <main>
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">The Sanctuary Experience</h2>
+      <p>Step into Needle & Night, a high-fidelity acoustic chamber where every night, a single vintage vinyl album is treated as a high-art performance. With 14 seats per session and two intimate sessions nightly, guests reserve their seat to experience analog preservation at its finest.</p>
+      <p>Our sessions offer not just music but storytelling—each album presented as a sonic journey, accompanied by a 5-minute liner note introduction from our expert hosts. Silence is golden here; talking is paused to let the music breathe.</p>
+    </section>
+    <section id="calendar" aria-labelledby="calendar-heading">
+      <h2 id="calendar-heading">Upcoming Album Sessions</h2>
+      <div class="grid-calendar" id="session-catalog">
+        <!-- Session albums will load here dynamically -->
+      </div>
+    </section>
+    <section aria-labelledby="join-heading">
+      <h2 id="join-heading">Membership & Reservations</h2>
+      <p>Secure your place in our sonic sanctuary by booking your session in advance. Session fees range from $45 to $65, with a mandatory minimum spend of $50 on curated high-end beverages, including Japanese whisky flights and rare teas.</p>
+      <p>Join 50 discerning members in our exclusive Record Club at $2,500 annually, which offers priority access, guaranteed monthly seats, and a private vintage vinyl locker for your collection’s special nights.</p>
+      <a href="#calendar" class="btn-primary">Book Your Seat Now</a>
+    </section>
+  </main>
+  <footer>
+    &copy; 2026 Needle & Night. All rights reserved.
+  </footer>
+  <script>
+    async function fetchSessions() {
+      const databaseId = "6354e49a-c950-4156-a816-03f636342dc3";
+      const response = await fetch(`https://app.baget.ai/api/public/databases/${databaseId}/rows?limit=20`);
+      if (!response.ok) {
+        console.error('Failed to fetch sessions');
+        return;
+      }
+      const data = await response.json();
+      const container = document.getElementById('session-catalog');
+      container.innerHTML = '';
+      data.forEach(session => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div>
+            <div class="album-title">${session.date ? new Date(session.date).toLocaleDateString(undefined, {month:'short', day:'numeric'}) : ''} - ${session.album_title}</div>
+            <div class="artist-name">${session.artist}</div>
+            <div class="pressing-info">${session.pressing_info}</div>
+            <div class="genre">${session.genre}</div>
+          </div>
+          <a href="${session.booking_link}" class="booking-link" target="_blank" rel="noopener noreferrer">Reserve Seat</a>
+        `;
+        container.appendChild(card);
+      });
+    }
+    fetchSessions();
+  </script>
+</body>
+</html>
