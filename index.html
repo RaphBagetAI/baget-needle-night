@@ -23,6 +23,13 @@
       --space-base: 20px;
       --space-md: 32px;
       --space-lg: 56px;
+
+      /* Needle & Night custom palette */
+      --color-washi-white: #F9F7F2;
+      --color-walnut: #3D2B1F;
+      --color-charcoal-vinyl: #121212;
+      --color-filament-gold: #D4AF37;
+      --color-deep-moss: #2C362D;
     }
 
     /* Reset and base */
@@ -31,8 +38,8 @@
     }
     body {
       margin: 0;
-      color: var(--color-dark-slate);
-      background: var(--color-white);
+      color: var(--color-charcoal-vinyl);
+      background: var(--color-washi-white);
       font-family: var(--font-body);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -55,15 +62,19 @@
       text-align: center;
     }
 
+    .brand-logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 24px;
+    }
+
     h1 {
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: 2.8rem;
-      background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-mid), var(--color-gradient-end));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-size: 3rem;
+      color: var(--color-charcoal-vinyl);
       margin-bottom: 8px;
+      letter-spacing: 0.05em;
     }
 
     h2 {
@@ -71,37 +82,44 @@
       font-size: 1.8rem;
       font-weight: 700;
       margin-bottom: 12px;
-      color: var(--color-dark-slate);
+      color: var(--color-charcoal-vinyl);
     }
 
     p.lead {
       font-size: 1.125rem;
       color: #475569;
-      max-width: 600px;
-      margin: 0 auto 32px;
+      max-width: 700px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
     }
 
     section {
       margin-bottom: var(--space-lg);
+      padding: 0 16px;
     }
 
     .btn-primary {
       display: inline-block;
-      background: linear-gradient(90deg, var(--color-gradient-start), var(--color-gradient-mid), var(--color-gradient-end));
-      color: var(--color-white);
+      background: var(--color-walnut);
+      color: var(--color-washi-white);
       font-weight: 700;
-      padding: 14px 28px;
+      padding: 14px 32px;
       border-radius: var(--border-radius);
       box-shadow: var(--shadow-soft);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
-      font-size: 1.1rem;
+      font-size: 1.125rem;
       line-height: 1;
+      letter-spacing: 0.02em;
+      border: 2px solid transparent;
+      cursor: pointer;
+      user-select: none;
     }
 
     .btn-primary:hover,
     .btn-primary:focus {
-      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.6), 0 6px 24px rgba(236, 72, 153, 0.5), 0 6px 24px rgba(249, 115, 22, 0.5);
-      transform: translateY(-4px);
+      border-color: var(--color-filament-gold);
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.7);
+      transform: translateY(-3px);
       outline: none;
     }
 
@@ -112,55 +130,62 @@
     }
 
     .card {
-      background: var(--color-gray-light);
-      backdrop-filter: blur(10px);
+      background: var(--color-washi-white);
+      border: 1px solid var(--color-deep-moss);
       border-radius: var(--border-radius);
-      padding: 16px;
-      box-shadow: var(--shadow-soft);
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgb(60 44 27 / 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: box-shadow 0.25s ease;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: default;
     }
 
     .card:hover,
     .card:focus-within {
-      box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35), 0 8px 28px rgba(236, 72, 153, 0.35), 0 8px 28px rgba(249, 115, 22, 0.35);
+      box-shadow: 0 8px 28px rgba(211, 175, 54, 0.4);
+      border-color: var(--color-filament-gold);
     }
 
     .album-title {
       font-family: var(--font-heading);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 6px;
-      color: var(--color-dark-slate);
+      color: var(--color-charcoal-vinyl);
     }
 
     .artist-name {
       font-weight: 600;
-      color: #334155;
-      margin-bottom: 4px;
+      color: var(--color-deep-moss);
+      margin-bottom: 6px;
       font-size: 1rem;
     }
 
     .pressing-info,
     .genre {
-      font-size: 0.875rem;
-      color: #64748b;
-      line-height: 1.3;
+      font-size: 0.9rem;
+      color: #5a5a5a;
+      line-height: 1.35;
+      margin-bottom: 2px;
     }
 
     .booking-link {
-      margin-top: 12px;
+      margin-top: 14px;
       font-weight: 700;
-      color: var(--color-gradient-start);
+      color: var(--color-filament-gold);
+      font-size: 1rem;
       align-self: flex-start;
       transition: color 0.3s ease;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
     }
 
     .booking-link:hover,
     .booking-link:focus {
-      color: var(--color-gradient-end);
+      color: var(--color-walnut);
+      border-color: var(--color-walnut);
       outline: none;
     }
 
@@ -175,7 +200,7 @@
     /* Responsive adjustments */
     @media (max-width: 600px) {
       h1 {
-        font-size: 2rem;
+        font-size: 2.3rem;
       }
       .grid-calendar {
         grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -183,11 +208,40 @@
       main {
         padding: var(--space-md) 12px var(--space-lg);
       }
+      section {
+        padding: 0 8px;
+      }
+    }
+
+    /* Ad creative section */
+    .ad-creative {
+      max-width: 480px;
+      margin: 0 auto 56px;
+      text-align: center;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: box-shadow 0.35s ease;
+      border: 1px solid var(--color-deep-moss);
+    }
+    .ad-creative:hover,
+    .ad-creative:focus {
+      box-shadow: 0 10px 32px rgba(212, 175, 55, 0.6);
+      border-color: var(--color-filament-gold);
+      outline: none;
+    }
+    .ad-creative img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
     }
   </style>
 </head>
 <body>
   <header>
+    <img src="images/minimalist-premium-logo-for-needle-ni.png" alt="Needle & Night Logo" class="brand-logo" />
     <h1>Needle & Night</h1>
     <p class="lead">An exclusive, appointment-only sonic sanctuary curating a different vintage vinyl album each night.</p>
     <a href="#calendar" class="btn-primary">See Upcoming Sessions</a>
@@ -198,12 +252,21 @@
       <p>Step into Needle & Night, a high-fidelity acoustic chamber where every night, a single vintage vinyl album is treated as a high-art performance. With 14 seats per session and two intimate sessions nightly, guests reserve their seat to experience analog preservation at its finest.</p>
       <p>Our sessions offer not just music but storytelling—each album presented as a sonic journey, accompanied by a 5-minute liner note introduction from our expert hosts. Silence is golden here; talking is paused to let the music breathe.</p>
     </section>
+
+    <section aria-labelledby="ad-creative-heading">
+      <h2 id="ad-creative-heading">Experience "One Album, One Night"</h2>
+      <a href="#calendar" class="ad-creative" tabindex="0">
+        <img src="images/high-fidelity-vintage-vinyl-album-listen.png" alt="One Album One Night Ad Creative: glowing vinyl record on warm amber and midnight blue gradient background" />
+      </a>
+    </section>
+
     <section id="calendar" aria-labelledby="calendar-heading">
       <h2 id="calendar-heading">Upcoming Album Sessions</h2>
       <div class="grid-calendar" id="session-catalog">
         <!-- Session albums will load here dynamically -->
       </div>
     </section>
+
     <section aria-labelledby="join-heading">
       <h2 id="join-heading">Membership & Reservations</h2>
       <p>Secure your place in our sonic sanctuary by booking your session in advance. Session fees range from $45 to $65, with a mandatory minimum spend of $50 on curated high-end beverages, including Japanese whisky flights and rare teas.</p>
@@ -217,7 +280,7 @@
   <script>
     async function fetchSessions() {
       const databaseId = "6354e49a-c950-4156-a816-03f636342dc3";
-      const response = await fetch(`https://app.baget.ai/api/public/databases/${databaseId}/rows?limit=20`);
+      const response = await fetch(`https://app.baget.ai/api/public/databases/${databaseId}/rows?limit=30`);
       if (!response.ok) {
         console.error('Failed to fetch sessions');
         return;
